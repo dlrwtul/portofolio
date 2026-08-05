@@ -1,34 +1,39 @@
 export const profile = {
-  name: "Votre Nom",
-  role: "Développeur Full-Stack",
-  tagline: "Je conçois et construis des produits web rapides, soignés et un peu audacieux.",
+  name: "Ibrahima Lang Diop",
+  role: "Développeur Full Stack",
+  tagline:
+    "Architectures microservices, plateformes critiques et interfaces soignées — du Sénégal à la Côte d'Ivoire.",
   githubUsername: "dlrwtul",
-  location: "Quelque part sur Terre",
+  location: "Dakar, Sénégal",
   email: "dibrahimalang@gmail.com",
-  bio: "Passionné par le code propre, les interfaces qui racontent une histoire, et les projets open-source. J'aime transformer des idées en produits utilisables.",
+  bio: "Développeur Full Stack expérimenté, spécialisé en Java Spring Boot, React.js et Node.js. Fort d'une expertise solide dans la conception d'architectures microservices et le déploiement de solutions sur le cloud, j'ai contribué à des projets à fort enjeu institutionnel — des applications critiques dans les secteurs des hydrocarbures, des mines, de la finance et des services publics. Actuellement en Master 2 Business Intelligence à l'UCAD.",
   socials: {
     github: "https://github.com/dlrwtul",
-    linkedin: "https://www.linkedin.com/in/",
-    twitter: "https://x.com/",
+    linkedin: "https://www.linkedin.com/in/ibrahimlutwrld/",
+    twitter: "https://x.com/ibrahimlutwrld",
   },
 };
 
 export const skills: { category: string; items: string[] }[] = [
   {
-    category: "Langages",
-    items: ["TypeScript", "JavaScript", "Python", "SQL"],
-  },
-  {
     category: "Frontend",
-    items: ["React", "Next.js", "Tailwind CSS", "Framer Motion"],
+    items: ["React.js", "Next.js", "Angular", "Flutter"],
   },
   {
     category: "Backend",
-    items: ["Node.js", "Express", "PostgreSQL", "REST/GraphQL"],
+    items: ["Java (Spring Boot)", "Node.js (NestJS)", "PHP (Laravel, Symfony)"],
   },
   {
-    category: "Outils",
-    items: ["Git", "Docker", "GitHub Actions", "Vercel"],
+    category: "Architecture",
+    items: ["Microservices", "Architecture hexagonale", "Keycloak"],
+  },
+  {
+    category: "DevOps",
+    items: ["Docker", "Kubernetes", "Jenkins", "CI/CD", "Bitbucket"],
+  },
+  {
+    category: "Data / IA",
+    items: ["Google Colab", "Jupyter Notebook", "R (igraph)"],
   },
 ];
 
@@ -43,30 +48,52 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Projet Phare",
+    title: "Plateforme du Contenu Local — Hydrocarbures (Côte d'Ivoire)",
     description:
-      "Décris ici ton projet le plus impressionnant : le problème résolu, la stack utilisée, et l'impact obtenu.",
-    tags: ["Next.js", "TypeScript", "Tailwind"],
-    githubUrl: "https://github.com/dlrwtul",
-    liveUrl: "#",
+      "Plateforme d'intermédiation pour la Direction Générale des Hydrocarbures de Côte d'Ivoire, assurant une gestion sécurisée et performante des données pour un secteur à fort enjeu institutionnel.",
+    tags: ["Java Spring Boot", "Microservices", "Keycloak", "Docker"],
+    liveUrl: "https://intermediation.contenulocal.dgh.energie.gouv.ci/",
     featured: true,
   },
   {
-    title: "Outil CLI",
-    description: "Un petit outil en ligne de commande qui automatise une tâche répétitive.",
-    tags: ["Node.js", "CLI"],
-    githubUrl: "https://github.com/dlrwtul",
+    title: "Residel",
+    description:
+      "Application de gestion immobilière pour simplifier le suivi des biens et la communication avec les locataires. Chef de projet et Lead Développeur.",
+    tags: ["Next.js", "React", "Lead Dev"],
+    liveUrl: "https://residel.vercel.app/",
+    featured: true,
   },
   {
-    title: "API / Backend",
-    description: "Une API REST ou GraphQL avec authentification et base de données.",
-    tags: ["Express", "PostgreSQL"],
-    githubUrl: "https://github.com/dlrwtul",
+    title: "Plateforme CNSCL",
+    description:
+      "Plateforme d'intermédiation et de dématérialisation des procédures pour le Comité National de Suivi du Contenu Local au Sénégal.",
+    tags: ["Spring Boot", "Sécurité", "Kubernetes"],
+    liveUrl: "https://plateforme.cnscl.sn/#/login",
   },
   {
-    title: "Expérience créative",
-    description: "Un mini-projet fun : visualisation, jeu, ou expérimentation UI.",
-    tags: ["Canvas", "Animation"],
-    githubUrl: "https://github.com/dlrwtul",
+    title: "Yamp Store",
+    description:
+      "Plateforme e-commerce optimisée pour les connexions limitées, ciblant les marchés émergents en Afrique.",
+    tags: ["Next.js", "MongoDB", "Parse Server"],
+    liveUrl: "https://yamp.store/home/seller",
+  },
+  {
+    title: "DEC Learning",
+    description:
+      "Application d'e-learning avec modules interactifs et navigation optimisée pour le mobile, développée pour un client. Lead Développeur.",
+    tags: ["E-learning", "Mobile", "Lead Dev"],
+    liveUrl: "https://apps.apple.com/fr/app/dec-learning/id6446652098",
+  },
+  {
+    title: "FayPass",
+    description:
+      "Solution de ticketing digital avec paiement intégré pour le secteur du transport interurbain. Co-fondateur.",
+    tags: ["Fintech", "Ticketing", "Co-fondateur"],
+  },
+  {
+    title: "Businessal",
+    description:
+      "ERP de gestion des ventes pour les PME, intégrant des outils d'analyse en temps réel pour améliorer la productivité. Chef de projet et Lead Développeur.",
+    tags: ["ERP", "Analytics", "Lead Dev"],
   },
 ];
