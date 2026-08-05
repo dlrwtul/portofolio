@@ -3,10 +3,12 @@
 import { motion } from "framer-motion";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-import { profile } from "@/data/profile";
+import { useLanguage } from "@/lib/language-context";
 import { SectionHeading } from "@/components/projects";
 
 export function GithubStats() {
+  const { t, ui, lang } = useLanguage();
+  const { profile } = t;
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -15,10 +17,22 @@ export function GithubStats() {
 
   const isDark = mounted && resolvedTheme === "dark";
   const statsTheme = isDark ? "dark" : "default";
+  const alts =
+    lang === "fr"
+      ? {
+          stats: `Statistiques GitHub de ${profile.githubUsername}`,
+          langs: `Langages les plus utilisés par ${profile.githubUsername}`,
+          contrib: `Graphe de contributions GitHub de ${profile.githubUsername}`,
+        }
+      : {
+          stats: `GitHub stats for ${profile.githubUsername}`,
+          langs: `Most used languages by ${profile.githubUsername}`,
+          contrib: `GitHub contribution graph for ${profile.githubUsername}`,
+        };
 
   return (
     <section className="mx-auto max-w-5xl px-6 py-20">
-      <SectionHeading eyebrow="Live depuis GitHub" title="Activité open-source" />
+      <SectionHeading eyebrow={ui.sections.githubStats.eyebrow} title={ui.sections.githubStats.title} />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -30,14 +44,14 @@ export function GithubStats() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={`https://github-readme-stats.vercel.app/api?username=${profile.githubUsername}&show_icons=true&theme=${statsTheme}&hide_border=true&bg_color=00000000`}
-          alt={`Statistiques GitHub de ${profile.githubUsername}`}
+          alt={alts.stats}
           className="w-full rounded-2xl"
           loading="lazy"
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={`https://github-readme-stats.vercel.app/api/top-langs/?username=${profile.githubUsername}&layout=compact&theme=${statsTheme}&hide_border=true&bg_color=00000000`}
-          alt={`Langages les plus utilisés par ${profile.githubUsername}`}
+          alt={alts.langs}
           className="w-full rounded-2xl"
           loading="lazy"
         />
@@ -53,7 +67,7 @@ export function GithubStats() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={`https://ghchart.rshah.org/${isDark ? "39d353" : "22863a"}/${profile.githubUsername}`}
-          alt={`Graphe de contributions GitHub de ${profile.githubUsername}`}
+          alt={alts.contrib}
           className="min-w-[600px] w-full"
           loading="lazy"
         />

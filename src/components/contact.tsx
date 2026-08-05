@@ -2,9 +2,12 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { profile } from "@/data/profile";
+import { useLanguage } from "@/lib/language-context";
 
 export function Contact() {
+  const { t, ui } = useLanguage();
+  const { profile } = t;
+
   return (
     <section id="contact" className="mx-auto max-w-5xl px-6 py-24">
       <motion.div
@@ -15,13 +18,13 @@ export function Contact() {
         className="rounded-3xl border border-black/10 bg-neutral-50 p-10 text-center dark:border-white/10 dark:bg-white/5"
       >
         <p className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
-          Un projet en tête ?
+          {ui.sections.contact.eyebrow}
         </p>
         <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-          Discutons-en.
+          {ui.sections.contact.title}
         </h2>
         <p className="mx-auto mt-3 max-w-md text-neutral-600 dark:text-neutral-300">
-          Ouvert aux opportunités, aux collaborations open-source et aux idées un peu folles.
+          {ui.sections.contact.description}
         </p>
         <a
           href={`mailto:${profile.email}`}

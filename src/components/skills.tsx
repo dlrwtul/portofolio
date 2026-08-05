@@ -2,25 +2,22 @@
 
 import { motion } from "framer-motion";
 import { LayoutTemplate, Server, Network, Container, BrainCircuit, type LucideIcon } from "lucide-react";
-import { skills } from "@/data/profile";
+import { useLanguage } from "@/lib/language-context";
 import { SectionHeading } from "@/components/projects";
 
-const categoryIcons: Record<string, LucideIcon> = {
-  Frontend: LayoutTemplate,
-  Backend: Server,
-  Architecture: Network,
-  DevOps: Container,
-  "Data / IA": BrainCircuit,
-};
+const categoryIcons: LucideIcon[] = [LayoutTemplate, Server, Network, Container, BrainCircuit];
 
 export function Skills() {
+  const { t, ui } = useLanguage();
+  const { skills } = t;
+
   return (
     <section id="skills" className="mx-auto max-w-5xl px-6 py-20">
-      <SectionHeading eyebrow="Boîte à outils" title="Compétences" />
+      <SectionHeading eyebrow={ui.sections.skills.eyebrow} title={ui.sections.skills.title} />
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {skills.map((group, index) => {
-          const Icon = categoryIcons[group.category] ?? LayoutTemplate;
+          const Icon = categoryIcons[index] ?? LayoutTemplate;
           return (
             <motion.div
               key={group.category}

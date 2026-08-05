@@ -7,7 +7,9 @@ import {
   Briefcase,
   Command as CommandIcon,
   CornerDownLeft,
+  Download,
   FolderGit2,
+  Languages,
   Mail,
   Moon,
   Search,
@@ -16,7 +18,8 @@ import {
   Wrench,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
-import { profile } from "@/data/profile";
+import { useLanguage } from "@/lib/language-context";
+import { withBasePath } from "@/lib/utils";
 
 type Action = {
   id: string;
@@ -41,6 +44,8 @@ export function CommandPalette() {
   const [copied, setCopied] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const { resolvedTheme, setTheme } = useTheme();
+  const { t, ui, lang, toggleLang } = useLanguage();
+  const { profile } = t;
 
   const close = useCallback(() => {
     setOpen(false);
@@ -63,13 +68,18 @@ export function CommandPalette() {
 
   const actions = useMemo<Action[]>(
     () => [
-      { id: "projects", label: "Aller à Projets", icon: FolderGit2, run: () => goTo("#projects") },
-      { id: "experience", label: "Aller à Expérience", icon: Briefcase, run: () => goTo("#experience") },
-      { id: "skills", label: "Aller à Compétences", icon: Wrench, run: () => goTo("#skills") },
-      { id: "contact", label: "Aller à Contact", icon: Mail, run: () => goTo("#contact") },
+      { id: "projects", label: ui.commandPalette.goToProjects, icon: FolderGit2, run: () => goTo("#projects") },
+      {
+        id: "experience",
+        label: ui.commandPalette.goToExperience,
+        icon: Briefcase,
+        run: () => goTo("#experience"),
+      },
+      { id: "skills", label: ui.commandPalette.goToSkills, icon: Wrench, run: () => goTo("#skills") },
+      { id: "contact", label: ui.commandPalette.goToContact, icon: Mail, run: () => goTo("#contact") },
       {
         id: "theme",
-        label: resolvedTheme === "dark" ? "Passer en mode clair" : "Passer en mode sombre",
+        label: resolvedTheme === "dark" ? ui.commandPalette.themeToLight : ui.commandPalette.themeToDark,
         icon: resolvedTheme === "dark" ? Sun : Moon,
         run: () => {
           setTheme(resolvedTheme === "dark" ? "light" : "dark");
@@ -77,8 +87,17 @@ export function CommandPalette() {
         },
       },
       {
+        id: "language",
+        label: lang === "fr" ? "Switch to English" : "Passer en français",
+        icon: Languages,
+        run: () => {
+          toggleLang();
+          close();
+        },
+      },
+      {
         id: "copy-email",
-        label: "Copier l'adresse email",
+        label: ui.commandPalette.copyEmail,
         hint: profile.email,
         icon: Mail,
         run: () => {
@@ -89,7 +108,7 @@ export function CommandPalette() {
       },
       {
         id: "github",
-        label: "Ouvrir GitHub",
+        label: ui.commandPalette.openGithub,
         icon: GithubBrandIcon,
         run: () => {
           window.open(profile.socials.github, "_blank");
@@ -98,15 +117,24 @@ export function CommandPalette() {
       },
       {
         id: "linkedin",
-        label: "Ouvrir LinkedIn",
+        label: ui.commandPalette.openLinkedin,
         icon: LinkedinBrandIcon,
         run: () => {
           window.open(profile.socials.linkedin, "_blank");
           close();
         },
       },
+      {
+        id: "cv",
+        label: ui.commandPalette.downloadCv,
+        icon: Download,
+        run: () => {
+          window.open(withBasePath(profile.cvUrl), "_blank");
+          close();
+        },
+      },
     ],
-    [resolvedTheme, setTheme, close, goTo]
+    [resolvedTheme, setTheme, close, goTo, ui, lang, toggleLang, profile]
   );
 
   const filtered = useMemo(
@@ -161,7 +189,7 @@ export function CommandPalette() {
         type="button"
         onClick={launch}
         className="hidden items-center gap-1.5 rounded-full border border-black/10 px-3 py-1.5 font-mono text-xs text-neutral-500 transition hover:border-black/20 hover:text-neutral-800 sm:inline-flex dark:border-white/10 dark:text-neutral-400 dark:hover:border-white/20 dark:hover:text-neutral-100"
-        aria-label="Ouvrir la palette de commandes"
+        aria-label="Open command palette"
       >
         <Search size={12} />
         <span className="inline-flex items-center gap-0.5">
@@ -193,20 +221,20 @@ export function CommandPalette() {
                   value={query}
                   onChange={(e) => onQueryChange(e.target.value)}
                   onKeyDown={onKeyDown}
-                  placeholder="Tape une commande…"
+                  placeholder={ui.commandPalette.placeholder}
                   autoComplete="off"
                   spellCheck={false}
                   className="w-full bg-transparent text-sm outline-none placeholder:text-neutral-400"
                 />
                 <kbd className="rounded border border-black/10 px-1.5 py-0.5 font-mono text-[10px] text-neutral-400 dark:border-white/10">
-                  esc
+                  {ui.commandPalette.esc}
                 </kbd>
               </div>
 
               <div className="max-h-80 overflow-y-auto p-2">
                 {filtered.length === 0 && (
                   <p className="px-3 py-6 text-center text-sm text-neutral-400">
-                    Aucune commande trouvée.
+                    {ui.commandPalette.empty}
                   </p>
                 )}
                 {filtered.map((action, index) => {
@@ -226,7 +254,7 @@ export function CommandPalette() {
                     >
                       <span className="flex items-center gap-3">
                         <Icon size={15} />
-                        {action.id === "copy-email" && copied ? "Email copié ✓" : action.label}
+                        {action.id === "copy-email" && copied ? ui.commandPalette.copyEmailDone : action.label}
                       </span>
                       {isActive && <CornerDownLeft size={13} />}
                     </button>
@@ -236,7 +264,7 @@ export function CommandPalette() {
 
               <div className="flex items-center gap-1 border-t border-black/10 px-4 py-2 font-mono text-[11px] text-neutral-400 dark:border-white/10">
                 <Sparkles size={11} />
-                astuce : ⌘K ou Ctrl+K pour rouvrir cette palette n&apos;importe où
+                {ui.commandPalette.tip}
               </div>
             </motion.div>
           </motion.div>

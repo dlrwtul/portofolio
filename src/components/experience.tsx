@@ -2,13 +2,16 @@
 
 import { motion } from "framer-motion";
 import { GitCommitHorizontal, MapPin } from "lucide-react";
-import { experience, education } from "@/data/profile";
+import { useLanguage } from "@/lib/language-context";
 import { SectionHeading } from "@/components/projects";
 
 export function Experience() {
+  const { t, ui } = useLanguage();
+  const { experience, education } = t;
+
   return (
     <section id="experience" className="mx-auto max-w-5xl px-6 py-20">
-      <SectionHeading eyebrow="Parcours" title="Expérience" />
+      <SectionHeading eyebrow={ui.sections.experience.eyebrow} title={ui.sections.experience.title} />
 
       <div className="relative mt-10 border-l border-black/10 pl-8 dark:border-white/10">
         {experience.map((job, index) => (
@@ -36,7 +39,7 @@ export function Experience() {
               </h3>
               {job.current && (
                 <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 font-mono text-xs text-emerald-600 dark:text-emerald-400">
-                  actuel
+                  {ui.sections.experience.current}
                 </span>
               )}
             </div>
@@ -74,7 +77,7 @@ export function Experience() {
 
       <div className="mt-16">
         <h3 className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
-          Formation
+          {ui.sections.experience.formation}
         </h3>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {education.map((entry, index) => (

@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode, type KeyboardEvent } from "react";
-import { profile, projects, skills, experience, education } from "@/data/profile";
+import { useLanguage } from "@/lib/language-context";
+import type { ContentData } from "@/data/types";
+import type { UiStrings } from "@/data/ui";
+import { withBasePath } from "@/lib/utils";
 
 type Line = { type: "input" | "output"; content: ReactNode; key: string };
 
@@ -11,37 +14,27 @@ function makeKey() {
   return Math.random().toString(36).slice(2);
 }
 
-function Welcome() {
+function Welcome({ t, ui }: { t: ContentData; ui: UiStrings }) {
   return (
     <div className="space-y-1">
       <p>
-        Bienvenue sur le portfolio de {profile.name}. Tapez{" "}
-        <span className="text-emerald-400">help</span> pour voir les commandes disponibles.
+        {ui.terminal.welcomeBefore} {t.profile.name}
+        {ui.terminal.welcomeMiddle} <span className="text-emerald-400">help</span>{" "}
+        {ui.terminal.welcomeAfter}
       </p>
     </div>
   );
 }
 
-function HelpOutput() {
-  const rows: [string, string][] = [
-    ["whoami", "à propos de moi"],
-    ["skills", "compétences techniques"],
-    ["projects", "liste de projets"],
-    ["experience", "parcours professionnel"],
-    ["education", "formation académique"],
-    ["contact", "comment me joindre"],
-    ["github", "ouvrir mon profil GitHub"],
-    ["sudo hire-me", "🤫"],
-    ["clear", "vider le terminal"],
-  ];
+function HelpOutput({ ui }: { ui: UiStrings }) {
   return (
     <div>
-      <p className="text-neutral-400">Commandes disponibles :</p>
+      <p className="text-neutral-400">{ui.terminal.help}</p>
       <ul className="mt-1 space-y-0.5">
-        {rows.map(([cmd, desc]) => (
-          <li key={cmd}>
-            <span className="text-emerald-400">{cmd.padEnd(14, " ")}</span>
-            <span className="text-neutral-400">{desc}</span>
+        {ui.terminal.rows.map((row) => (
+          <li key={row.cmd}>
+            <span className="text-emerald-400">{row.cmd.padEnd(14, " ")}</span>
+            <span className="text-neutral-400">{row.desc}</span>
           </li>
         ))}
       </ul>
@@ -49,27 +42,28 @@ function HelpOutput() {
   );
 }
 
-function WhoAmI() {
+function WhoAmI({ t, ui }: { t: ContentData; ui: UiStrings }) {
+  const { profile } = t;
   return (
     <div className="space-y-1">
       <p>
-        <span className="text-emerald-400">Nom</span> · {profile.name}
+        <span className="text-emerald-400">{ui.terminal.labels.name}</span> · {profile.name}
       </p>
       <p>
-        <span className="text-emerald-400">Rôle</span> · {profile.role}
+        <span className="text-emerald-400">{ui.terminal.labels.role}</span> · {profile.role}
       </p>
       <p>
-        <span className="text-emerald-400">Localisation</span> · {profile.location}
+        <span className="text-emerald-400">{ui.terminal.labels.location}</span> · {profile.location}
       </p>
       <p className="text-neutral-300">{profile.bio}</p>
     </div>
   );
 }
 
-function SkillsOutput() {
+function SkillsOutput({ t }: { t: ContentData }) {
   return (
     <div className="space-y-1">
-      {skills.map((group) => (
+      {t.skills.map((group) => (
         <p key={group.category}>
           <span className="text-emerald-400">{group.category.padEnd(12, " ")}</span>
           <span className="text-neutral-300">{group.items.join(", ")}</span>
@@ -79,10 +73,10 @@ function SkillsOutput() {
   );
 }
 
-function ExperienceOutput() {
+function ExperienceOutput({ t }: { t: ContentData }) {
   return (
     <div className="space-y-3">
-      {experience.map((job) => (
+      {t.experience.map((job) => (
         <div key={job.company}>
           <p>
             <span className="text-emerald-400">{job.role}</span>{" "}
@@ -97,10 +91,10 @@ function ExperienceOutput() {
   );
 }
 
-function EducationOutput() {
+function EducationOutput({ t }: { t: ContentData }) {
   return (
     <div className="space-y-1.5">
-      {education.map((entry) => (
+      {t.education.map((entry) => (
         <p key={entry.degree}>
           <span className="text-emerald-400">{entry.degree}</span>{" "}
           <span className="text-neutral-500">— {entry.school} ({entry.period})</span>
@@ -110,10 +104,10 @@ function EducationOutput() {
   );
 }
 
-function ProjectsOutput() {
+function ProjectsOutput({ t }: { t: ContentData }) {
   return (
     <div className="space-y-1.5">
-      {projects.map((project, i) => {
+      {t.projects.map((project, i) => {
         const url = project.githubUrl ?? project.liveUrl;
         return (
           <p key={project.title}>
@@ -136,17 +130,18 @@ function ProjectsOutput() {
   );
 }
 
-function ContactOutput() {
+function ContactOutput({ t, ui }: { t: ContentData; ui: UiStrings }) {
+  const { profile } = t;
   return (
     <div className="space-y-1">
       <p>
-        <span className="text-emerald-400">email</span> ·{" "}
+        <span className="text-emerald-400">{ui.terminal.contactLabels.email}</span> ·{" "}
         <a href={`mailto:${profile.email}`} className="text-sky-400 hover:text-sky-300">
           {profile.email}
         </a>
       </p>
       <p>
-        <span className="text-emerald-400">github</span> ·{" "}
+        <span className="text-emerald-400">{ui.terminal.contactLabels.github}</span> ·{" "}
         <a
           href={profile.socials.github}
           target="_blank"
@@ -157,7 +152,7 @@ function ContactOutput() {
         </a>
       </p>
       <p>
-        <span className="text-emerald-400">linkedin</span> ·{" "}
+        <span className="text-emerald-400">{ui.terminal.contactLabels.linkedin}</span> ·{" "}
         <a
           href={profile.socials.linkedin}
           target="_blank"
@@ -168,7 +163,7 @@ function ContactOutput() {
         </a>
       </p>
       <p>
-        <span className="text-emerald-400">twitter</span> ·{" "}
+        <span className="text-emerald-400">{ui.terminal.contactLabels.twitter}</span> ·{" "}
         <a
           href={profile.socials.twitter}
           target="_blank"
@@ -182,40 +177,52 @@ function ContactOutput() {
   );
 }
 
-function runCommand(raw: string): ReactNode | null {
+function runCommand(raw: string, t: ContentData, ui: UiStrings): ReactNode | null {
   const cmd = raw.trim().toLowerCase();
+  const { profile } = t;
 
   if (cmd === "") return <span />;
-  if (cmd === "help") return <HelpOutput />;
-  if (cmd === "whoami" || cmd === "about") return <WhoAmI />;
-  if (cmd === "skills") return <SkillsOutput />;
-  if (cmd === "projects" || cmd === "ls") return <ProjectsOutput />;
-  if (cmd === "experience") return <ExperienceOutput />;
-  if (cmd === "education") return <EducationOutput />;
-  if (cmd === "contact") return <ContactOutput />;
+  if (cmd === "help") return <HelpOutput ui={ui} />;
+  if (cmd === "whoami" || cmd === "about") return <WhoAmI t={t} ui={ui} />;
+  if (cmd === "skills") return <SkillsOutput t={t} />;
+  if (cmd === "projects" || cmd === "ls") return <ProjectsOutput t={t} />;
+  if (cmd === "experience") return <ExperienceOutput t={t} />;
+  if (cmd === "education") return <EducationOutput t={t} />;
+  if (cmd === "contact") return <ContactOutput t={t} ui={ui} />;
   if (cmd === "github") {
     if (typeof window !== "undefined") window.open(profile.socials.github, "_blank");
-    return <p className="text-neutral-400">Ouverture de github.com/{profile.githubUsername}…</p>;
+    return (
+      <p className="text-neutral-400">
+        {ui.terminal.githubOpening}
+        {profile.githubUsername}…
+      </p>
+    );
   }
   if (cmd === "sudo hire-me") {
     return (
       <p className="text-amber-400">
-        Permission accordée. Envoie un email à {profile.email} — réponse rapide garantie ⚡
+        {ui.terminal.hireMe} {profile.email} {ui.terminal.hireMeSuffix}
       </p>
     );
   }
-  if (cmd === "date") return <p>{new Date().toLocaleString("fr-FR")}</p>;
+  if (cmd === "date") return <p>{new Date().toLocaleString(ui.terminal.dateLocale)}</p>;
+  if (cmd === "cv" || cmd === "resume") {
+    if (typeof window !== "undefined") window.open(withBasePath(profile.cvUrl), "_blank");
+    return <p className="text-neutral-400">{ui.terminal.cvDownloading}</p>;
+  }
 
   return (
     <p className="text-red-400">
-      command not found: {raw}. Tapez <span className="text-emerald-400">help</span>.
+      {ui.terminal.notFoundPrefix} {raw}. {ui.terminal.notFoundSuffix}{" "}
+      <span className="text-emerald-400">help</span>.
     </p>
   );
 }
 
 export function Terminal() {
+  const { t, ui, lang } = useLanguage();
   const [lines, setLines] = useState<Line[]>([
-    { type: "output", content: <Welcome />, key: makeKey() },
+    { type: "output", content: <Welcome t={t} ui={ui} />, key: makeKey() },
   ]);
   const [value, setValue] = useState("");
   const [history, setHistory] = useState<string[]>([]);
@@ -227,6 +234,12 @@ export function Terminal() {
     bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight });
   }, [lines]);
 
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resets terminal session when the language toggle changes
+    setLines([{ type: "output", content: <Welcome t={t} ui={ui} />, key: makeKey() }]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only reset on language change, not on every t/ui reference
+  }, [lang]);
+
   function submit() {
     const cmd = value;
     if (cmd.trim().toLowerCase() === "clear") {
@@ -237,7 +250,7 @@ export function Terminal() {
       return;
     }
 
-    const output = runCommand(cmd);
+    const output = runCommand(cmd, t, ui);
     setLines((prev) => [
       ...prev,
       { type: "input", content: cmd, key: makeKey() },

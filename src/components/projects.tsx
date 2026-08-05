@@ -3,12 +3,15 @@
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/brand-icons";
-import { projects } from "@/data/profile";
+import { useLanguage } from "@/lib/language-context";
 
 export function Projects() {
+  const { t, ui } = useLanguage();
+  const { projects } = t;
+
   return (
     <section id="projects" className="mx-auto max-w-5xl px-6 py-20">
-      <SectionHeading eyebrow="Travaux" title="Projets sélectionnés" />
+      <SectionHeading eyebrow={ui.sections.projects.eyebrow} title={ui.sections.projects.title} />
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
         {projects.map((project, index) => (
@@ -48,7 +51,7 @@ export function Projects() {
                   className="inline-flex items-center gap-1.5 font-medium text-neutral-700 transition hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
                 >
                   <GithubIcon className="h-[15px] w-[15px]" />
-                  Code
+                  {ui.projectCard.code}
                 </a>
               )}
               {project.liveUrl && (
@@ -59,7 +62,7 @@ export function Projects() {
                   className="inline-flex items-center gap-1.5 font-medium text-neutral-700 transition hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
                 >
                   <ExternalLink size={15} />
-                  Démo
+                  {ui.projectCard.demo}
                 </a>
               )}
             </div>
