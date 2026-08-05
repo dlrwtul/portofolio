@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
+import { GithubIcon, LinkedinIcon, XIcon } from "@/components/brand-icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { profile } from "@/data/profile";
 
@@ -51,6 +51,15 @@ export function Nav() {
             className="text-neutral-600 transition hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
           >
             <LinkedinIcon className="h-[18px] w-[18px]" />
+          </a>
+          <a
+            href={profile.socials.twitter}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="X (Twitter)"
+            className="text-neutral-600 transition hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+          >
+            <XIcon className="h-[16px] w-[16px]" />
           </a>
           <a
             href={`mailto:${profile.email}`}

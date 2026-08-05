@@ -80,22 +80,25 @@ function SkillsOutput() {
 function ProjectsOutput() {
   return (
     <div className="space-y-1.5">
-      {projects.map((project, i) => (
-        <p key={project.title}>
-          <span className="text-neutral-500">{i + 1}.</span>{" "}
-          <span className="text-emerald-400">{project.title}</span>{" "}
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="text-sky-400 underline decoration-dotted underline-offset-2 hover:text-sky-300"
-            >
-              {project.githubUrl.replace("https://", "")}
-            </a>
-          )}
-        </p>
-      ))}
+      {projects.map((project, i) => {
+        const url = project.githubUrl ?? project.liveUrl;
+        return (
+          <p key={project.title}>
+            <span className="text-neutral-500">{i + 1}.</span>{" "}
+            <span className="text-emerald-400">{project.title}</span>{" "}
+            {url && (
+              <a
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                className="text-sky-400 underline decoration-dotted underline-offset-2 hover:text-sky-300"
+              >
+                {url.replace(/^https?:\/\//, "")}
+              </a>
+            )}
+          </p>
+        );
+      })}
     </div>
   );
 }
@@ -118,6 +121,28 @@ function ContactOutput() {
           className="text-sky-400 hover:text-sky-300"
         >
           {profile.socials.github}
+        </a>
+      </p>
+      <p>
+        <span className="text-emerald-400">linkedin</span> ·{" "}
+        <a
+          href={profile.socials.linkedin}
+          target="_blank"
+          rel="noreferrer"
+          className="text-sky-400 hover:text-sky-300"
+        >
+          {profile.socials.linkedin}
+        </a>
+      </p>
+      <p>
+        <span className="text-emerald-400">twitter</span> ·{" "}
+        <a
+          href={profile.socials.twitter}
+          target="_blank"
+          rel="noreferrer"
+          className="text-sky-400 hover:text-sky-300"
+        >
+          {profile.socials.twitter}
         </a>
       </p>
     </div>
