@@ -1,20 +1,17 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Download } from "lucide-react";
 import { GithubIcon } from "@/components/brand-icons";
-import { profile } from "@/data/profile";
+import { useLanguage } from "@/lib/language-context";
 import { Typewriter } from "@/components/typewriter";
 import { Terminal } from "@/components/terminal";
 
-const roles = [
-  "Développeur Full-Stack",
-  "Créateur d'interfaces",
-  "Contributeur open-source",
-  "Résolveur de bugs récalcitrants",
-];
-
 export function Hero() {
+  const { t, ui, lang } = useLanguage();
+  const { profile } = t;
+
   return (
     <section id="top" className="relative overflow-hidden px-6 pt-20 pb-24">
       <div
@@ -40,7 +37,7 @@ export function Hero() {
           transition={{ duration: 0.5 }}
           className="rounded-full border border-black/10 px-3 py-1 font-mono text-xs text-neutral-600 dark:border-white/10 dark:text-neutral-400"
         >
-          👋 disponible pour de nouveaux projets
+          {ui.hero.badge}
         </motion.p>
 
         <motion.h1
@@ -49,10 +46,10 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-4xl font-bold tracking-tight sm:text-6xl"
         >
-          Salut, je suis {profile.name.split(" ")[0]}.
+          {ui.hero.greetingPrefix} {profile.name.split(" ")[0]}.
           <br />
           <span className="text-neutral-500 dark:text-neutral-400">
-            <Typewriter words={roles} />
+            <Typewriter key={lang} words={ui.hero.roles} />
           </span>
         </motion.h1>
 
@@ -75,7 +72,7 @@ export function Hero() {
             href="#projects"
             className="group inline-flex items-center gap-2 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
           >
-            Voir mes projets
+            {ui.hero.ctaProjects}
             <ArrowRight size={16} className="transition group-hover:translate-x-0.5" />
           </a>
           <a
@@ -85,8 +82,16 @@ export function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium transition hover:border-black/20 dark:border-white/10 dark:hover:border-white/20"
           >
             <GithubIcon className="h-4 w-4" />
-            GitHub
+            {ui.hero.ctaGithub}
           </a>
+          <Link
+            href={profile.cvUrl}
+            download
+            className="inline-flex items-center gap-2 rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium transition hover:border-black/20 dark:border-white/10 dark:hover:border-white/20"
+          >
+            <Download size={16} />
+            {ui.hero.ctaCv}
+          </Link>
         </motion.div>
 
         <motion.div
