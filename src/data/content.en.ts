@@ -9,7 +9,7 @@ export const contentEn: ContentData = {
     githubUsername: "dlrwtul",
     location: "Dakar, Senegal",
     email: "dibrahimalang@gmail.com",
-    cvUrl: "/cv-ibrahima-lang-diop.pdf",
+    cvUrl: "/cv-ibrahima-lang-diop-en.pdf",
     bio: "Experienced Full Stack Developer specialized in Java Spring Boot, React.js, and Node.js. With solid expertise in microservice architecture and cloud deployments, I've contributed to high-stakes institutional projects — mission-critical applications in the oil & gas, mining, finance, and public sectors. Currently pursuing a Master's in Business Intelligence at UCAD.",
     socials: {
       github: "https://github.com/dlrwtul",

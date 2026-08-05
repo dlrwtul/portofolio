@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { GitCommitHorizontal, MapPin } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { SectionHeading } from "@/components/projects";
+import { TechTag } from "@/components/tech-tag";
 
 export function Experience() {
   const { t, ui } = useLanguage();
@@ -63,12 +64,7 @@ export function Experience() {
 
             <div className="mt-3 flex flex-wrap gap-2">
               {job.tools.map((tool) => (
-                <span
-                  key={tool}
-                  className="rounded-full bg-black/5 px-2.5 py-1 font-mono text-xs text-neutral-600 dark:bg-white/10 dark:text-neutral-300"
-                >
-                  {tool}
-                </span>
+                <TechTag key={tool} label={tool} />
               ))}
             </div>
           </motion.div>

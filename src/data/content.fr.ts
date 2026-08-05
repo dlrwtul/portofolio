@@ -9,7 +9,7 @@ export const contentFr: ContentData = {
     githubUsername: "dlrwtul",
     location: "Dakar, Sénégal",
     email: "dibrahimalang@gmail.com",
-    cvUrl: "/cv-ibrahima-lang-diop.pdf",
+    cvUrl: "/cv-ibrahima-lang-diop-fr.pdf",
     bio: "Développeur Full Stack expérimenté, spécialisé en Java Spring Boot, React.js et Node.js. Fort d'une expertise solide dans la conception d'architectures microservices et le déploiement de solutions sur le cloud, j'ai contribué à des projets à fort enjeu institutionnel — des applications critiques dans les secteurs des hydrocarbures, des mines, de la finance et des services publics. Actuellement en Master 2 Business Intelligence à l'UCAD.",
     socials: {
       github: "https://github.com/dlrwtul",

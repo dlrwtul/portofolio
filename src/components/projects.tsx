@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/brand-icons";
 import { useLanguage } from "@/lib/language-context";
+import { TechTag } from "@/components/tech-tag";
 
 export function Projects() {
   const { t, ui } = useLanguage();
@@ -32,12 +33,7 @@ export function Projects() {
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full bg-black/5 px-2.5 py-1 font-mono text-xs text-neutral-600 dark:bg-white/10 dark:text-neutral-300"
-                  >
-                    {tag}
-                  </span>
+                  <TechTag key={tag} label={tag} />
                 ))}
               </div>
             </div>

@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { LayoutTemplate, Server, Network, Container, BrainCircuit, type LucideIcon } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { SectionHeading } from "@/components/projects";
+import { getTechIcon } from "@/lib/tech-icons";
 
 const categoryIcons: LucideIcon[] = [LayoutTemplate, Server, Network, Container, BrainCircuit];
 
@@ -36,12 +37,19 @@ export function Skills() {
                 </h3>
               </div>
               <ul className="mt-3 space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-                {group.items.map((item) => (
-                  <li key={item} className="flex items-center gap-2">
-                    <span className="h-1 w-1 rounded-full bg-neutral-400 dark:bg-neutral-600" />
-                    {item}
-                  </li>
-                ))}
+                {group.items.map((item) => {
+                  const TechIcon = getTechIcon(item);
+                  return (
+                    <li key={item} className="flex items-center gap-2">
+                      {TechIcon ? (
+                        <TechIcon size={13} color="default" className="shrink-0" />
+                      ) : (
+                        <span className="h-1 w-1 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-600" />
+                      )}
+                      {item}
+                    </li>
+                  );
+                })}
               </ul>
             </motion.div>
           );
