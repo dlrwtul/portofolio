@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode, type KeyboardEvent } from "react";
-import { profile, projects, skills } from "@/data/profile";
+import { profile, projects, skills, experience, education } from "@/data/profile";
 
 type Line = { type: "input" | "output"; content: ReactNode; key: string };
 
@@ -27,6 +27,8 @@ function HelpOutput() {
     ["whoami", "à propos de moi"],
     ["skills", "compétences techniques"],
     ["projects", "liste de projets"],
+    ["experience", "parcours professionnel"],
+    ["education", "formation académique"],
     ["contact", "comment me joindre"],
     ["github", "ouvrir mon profil GitHub"],
     ["sudo hire-me", "🤫"],
@@ -71,6 +73,37 @@ function SkillsOutput() {
         <p key={group.category}>
           <span className="text-emerald-400">{group.category.padEnd(12, " ")}</span>
           <span className="text-neutral-300">{group.items.join(", ")}</span>
+        </p>
+      ))}
+    </div>
+  );
+}
+
+function ExperienceOutput() {
+  return (
+    <div className="space-y-3">
+      {experience.map((job) => (
+        <div key={job.company}>
+          <p>
+            <span className="text-emerald-400">{job.role}</span>{" "}
+            <span className="text-neutral-500">@ {job.company}</span>
+          </p>
+          <p className="text-neutral-500">
+            {job.period} · {job.location}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function EducationOutput() {
+  return (
+    <div className="space-y-1.5">
+      {education.map((entry) => (
+        <p key={entry.degree}>
+          <span className="text-emerald-400">{entry.degree}</span>{" "}
+          <span className="text-neutral-500">— {entry.school} ({entry.period})</span>
         </p>
       ))}
     </div>
@@ -157,6 +190,8 @@ function runCommand(raw: string): ReactNode | null {
   if (cmd === "whoami" || cmd === "about") return <WhoAmI />;
   if (cmd === "skills") return <SkillsOutput />;
   if (cmd === "projects" || cmd === "ls") return <ProjectsOutput />;
+  if (cmd === "experience") return <ExperienceOutput />;
+  if (cmd === "education") return <EducationOutput />;
   if (cmd === "contact") return <ContactOutput />;
   if (cmd === "github") {
     if (typeof window !== "undefined") window.open(profile.socials.github, "_blank");
