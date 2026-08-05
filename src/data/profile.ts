@@ -37,6 +37,100 @@ export const skills: { category: string; items: string[] }[] = [
   },
 ];
 
+export type ExperienceEntry = {
+  company: string;
+  location: string;
+  role: string;
+  period: string;
+  bullets: string[];
+  tools: string[];
+  current?: boolean;
+};
+
+export const experience: ExperienceEntry[] = [
+  {
+    company: "Inclusive IT",
+    location: "Dakar, Sacré Cœur 3",
+    role: "Développeur Full Stack (Spring Boot)",
+    period: "Septembre 2023 — Aujourd'hui",
+    current: true,
+    bullets: [
+      "Conception d'architectures logicielles adaptées aux besoins clients (architecture hexagonale, microservices).",
+      "Développement de fonctionnalités critiques pour la plateforme d'intermédiation de la Direction Générale des Hydrocarbures en Côte d'Ivoire.",
+      "Développement et déploiement de la plateforme d'intermédiation des marchés du secteur des mines pour la Direction Générale du Contenu Local de la Côte d'Ivoire.",
+      "Optimisation d'une solution logicielle pour le Comité National de Suivi du Contenu Local (CNSCL) au Sénégal.",
+    ],
+    tools: ["Java Spring Boot", "Keycloak", "Bitbucket", "Docker", "Kubernetes", "Jenkins"],
+  },
+  {
+    company: "Transpay",
+    location: "Dakar, Parcelles Assainies",
+    role: "Développeur Full Stack (NestJS, Laravel, Angular)",
+    period: "Avril 2023 — Septembre 2023",
+    bullets: [
+      "Conception d'une API complète pour un ERP de gestion des ressources d'entreprise.",
+      "Développement d'une application de gestion de colis pour la douane sénégalaise, réduisant les délais d'expédition de 30 %.",
+      "Participation à la création d'une plateforme e-commerce visant à intégrer le secteur informel au numérique.",
+    ],
+    tools: ["NestJS", "Laravel", "Angular", "Jenkins", "Docker"],
+  },
+  {
+    company: "Afrika'Apps",
+    location: "Full Remote",
+    role: "Développeur JavaScript (Next.js, MongoDB, Parse Server)",
+    period: "Janvier 2023 — Avril 2023",
+    bullets: [
+      "Développement d'une plateforme e-commerce optimisée pour les connexions limitées, ciblant les marchés émergents en Afrique.",
+      "Conception de l'interface utilisateur et intégration d'une gestion complète des commandes et paiements.",
+    ],
+    tools: ["Next.js", "MongoDB", "Parse Server"],
+  },
+  {
+    company: "Orange Finances Mobile Sénégal",
+    location: "Cité Keur Gorgui, VDN",
+    role: "Développeur Full Stack (Angular, Laravel, Flutter)",
+    period: "Septembre 2022 — Avril 2023",
+    bullets: [
+      "Développement de solutions pour renforcer les services B2B et diversifier les services Orange Money.",
+      "Conception d'une API sécurisée facilitant les paiements de factures via l'application Orange Money.",
+      "Collaboration avec les équipes partenaires pour intégrer la gestion des transactions en ligne.",
+    ],
+    tools: ["Laravel", "Angular", "Flutter", "GitHub", "Trello"],
+  },
+];
+
+export type EducationEntry = {
+  school: string;
+  degree: string;
+  period: string;
+  mention?: string;
+};
+
+export const education: EducationEntry[] = [
+  {
+    school: "Université Cheikh Anta Diop, Dakar",
+    degree: "Master 2 Business Intelligence — En cours",
+    period: "Octobre 2025 — Aujourd'hui",
+  },
+  {
+    school: "Université Cheikh Anta Diop, Dakar",
+    degree: "Master 1 Système d'Informations Réparties",
+    period: "Octobre 2024 — Septembre 2025",
+    mention: "Mention Très Bien",
+  },
+  {
+    school: "Université Cheikh Hamidou Kane, Dakar",
+    degree: "Licence Informatique et Développement d'Applications",
+    period: "Mars 2023 — Septembre 2024",
+    mention: "Mention Bien",
+  },
+  {
+    school: "Sonatel Academy, Dakar, Mermoz",
+    degree: "Certification Professionnelle en Développement Web et Mobile",
+    period: "Octobre 2021 — Septembre 2022",
+  },
+];
+
 export type Project = {
   title: string;
   description: string;

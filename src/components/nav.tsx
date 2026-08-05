@@ -4,10 +4,12 @@ import Link from "next/link";
 import { Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon, XIcon } from "@/components/brand-icons";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { CommandPalette } from "@/components/command-palette";
 import { profile } from "@/data/profile";
 
 const links = [
   { href: "#projects", label: "Projets" },
+  { href: "#experience", label: "Expérience" },
   { href: "#skills", label: "Compétences" },
   { href: "#contact", label: "Contact" },
 ];
@@ -34,6 +36,7 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <CommandPalette />
           <a
             href={profile.socials.github}
             target="_blank"
