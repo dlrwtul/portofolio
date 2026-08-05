@@ -1,0 +1,36 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { profile } from "@/data/profile";
+
+export function Contact() {
+  return (
+    <section id="contact" className="mx-auto max-w-5xl px-6 py-24">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.5 }}
+        className="rounded-3xl border border-black/10 bg-neutral-50 p-10 text-center dark:border-white/10 dark:bg-white/5"
+      >
+        <p className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+          Un projet en tête ?
+        </p>
+        <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+          Discutons-en.
+        </h2>
+        <p className="mx-auto mt-3 max-w-md text-neutral-600 dark:text-neutral-300">
+          Ouvert aux opportunités, aux collaborations open-source et aux idées un peu folles.
+        </p>
+        <a
+          href={`mailto:${profile.email}`}
+          className="group mt-6 inline-flex items-center gap-2 rounded-full bg-neutral-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+        >
+          {profile.email}
+          <ArrowUpRight size={16} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </a>
+      </motion.div>
+    </section>
+  );
+}
