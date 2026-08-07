@@ -15,6 +15,7 @@ export const contentFr: ContentData = {
       github: "https://github.com/dlrwtul",
       linkedin: "https://www.linkedin.com/in/ibrahimlutwrld/",
       twitter: "https://x.com/ibrahimlutwrld",
+      whatsapp: "https://wa.me/221776971084",
     },
   },
 

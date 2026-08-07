@@ -173,6 +173,17 @@ function ContactOutput({ t, ui }: { t: ContentData; ui: UiStrings }) {
           {profile.socials.twitter}
         </a>
       </p>
+      <p>
+        <span className="text-emerald-400">{ui.terminal.contactLabels.whatsapp}</span> ·{" "}
+        <a
+          href={profile.socials.whatsapp}
+          target="_blank"
+          rel="noreferrer"
+          className="text-sky-400 hover:text-sky-300"
+        >
+          {profile.socials.whatsapp}
+        </a>
+      </p>
     </div>
   );
 }

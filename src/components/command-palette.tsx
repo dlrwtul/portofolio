@@ -17,7 +17,7 @@ import {
   Sun,
   Wrench,
 } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/brand-icons";
 import { useLanguage } from "@/lib/language-context";
 import { withBasePath } from "@/lib/utils";
 
@@ -35,6 +35,10 @@ function GithubBrandIcon({ size = 15 }: { size?: number }) {
 
 function LinkedinBrandIcon({ size = 15 }: { size?: number }) {
   return <LinkedinIcon style={{ width: size, height: size }} />;
+}
+
+function WhatsappBrandIcon({ size = 15 }: { size?: number }) {
+  return <WhatsappIcon style={{ width: size, height: size }} />;
 }
 
 export function CommandPalette() {
@@ -121,6 +125,15 @@ export function CommandPalette() {
         icon: LinkedinBrandIcon,
         run: () => {
           window.open(profile.socials.linkedin, "_blank");
+          close();
+        },
+      },
+      {
+        id: "whatsapp",
+        label: ui.commandPalette.openWhatsapp,
+        icon: WhatsappBrandIcon,
+        run: () => {
+          window.open(profile.socials.whatsapp, "_blank");
           close();
         },
       },
