@@ -23,8 +23,9 @@ export type UiStrings = {
     experience: { eyebrow: string; title: string; formation: string; current: string };
     skills: { eyebrow: string; title: string };
     githubStats: { eyebrow: string; title: string };
-    contact: { eyebrow: string; title: string; description: string };
+    contact: { eyebrow: string; title: string; description: string; scanQr: string };
   };
+  notFoundPage: { eyebrow: string; title: string; description: string; cta: string };
   projectCard: { code: string; demo: string };
   footer: { builtWith: string };
   terminal: {
@@ -104,7 +105,14 @@ export const ui: Record<"fr" | "en", UiStrings> = {
         title: "Discutons-en.",
         description:
           "Ouvert aux opportunités, aux collaborations open-source et aux idées un peu folles.",
+        scanQr: "Scanner pour ouvrir sur mobile",
       },
+    },
+    notFoundPage: {
+      eyebrow: "Erreur 404",
+      title: "Page introuvable",
+      description: "Cette route n'existe pas — ou a été déplacée. Tapez `cd ~` pour rentrer.",
+      cta: "Retour à l'accueil",
     },
     projectCard: { code: "Code", demo: "Démo" },
     footer: { builtWith: "construit avec Next.js, déployé sur GitHub Pages." },
@@ -193,7 +201,14 @@ export const ui: Record<"fr" | "en", UiStrings> = {
         eyebrow: "Got a project in mind?",
         title: "Let's talk.",
         description: "Open to opportunities, open-source collaborations, and slightly wild ideas.",
+        scanQr: "Scan to open on mobile",
       },
+    },
+    notFoundPage: {
+      eyebrow: "404 error",
+      title: "Page not found",
+      description: "This route doesn't exist — or moved. Type `cd ~` to head back.",
+      cta: "Back to home",
     },
     projectCard: { code: "Code", demo: "Demo" },
     footer: { builtWith: "built with Next.js, deployed on GitHub Pages." },

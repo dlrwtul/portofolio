@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
+import { withBasePath } from "@/lib/utils";
 
 export function Contact() {
   const { t, ui } = useLanguage();
@@ -33,6 +34,21 @@ export function Contact() {
           {profile.email}
           <ArrowUpRight size={16} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </a>
+
+        <div className="mx-auto mt-8 flex w-fit flex-col items-center gap-2">
+          <div className="rounded-xl bg-white p-2 shadow-sm">
+            <img
+              src={withBasePath("/qr-code.svg")}
+              alt={ui.sections.contact.scanQr}
+              width={104}
+              height={104}
+              className="h-[104px] w-[104px]"
+            />
+          </div>
+          <p className="font-mono text-xs text-neutral-500 dark:text-neutral-400">
+            {ui.sections.contact.scanQr}
+          </p>
+        </div>
       </motion.div>
     </section>
   );
