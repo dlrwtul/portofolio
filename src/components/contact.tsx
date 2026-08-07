@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { withBasePath } from "@/lib/utils";
+import { WhatsappIcon } from "@/components/brand-icons";
 
 export function Contact() {
   const { t, ui } = useLanguage();
@@ -27,13 +28,24 @@ export function Contact() {
         <p className="mx-auto mt-3 max-w-md text-neutral-600 dark:text-neutral-300">
           {ui.sections.contact.description}
         </p>
-        <a
-          href={`mailto:${profile.email}`}
-          className="group mt-6 inline-flex items-center gap-2 rounded-full bg-neutral-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
-        >
-          {profile.email}
-          <ArrowUpRight size={16} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </a>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={profile.socials.whatsapp}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#1ebe5a]"
+          >
+            <WhatsappIcon className="h-[18px] w-[18px]" />
+            {ui.sections.contact.whatsappCta}
+          </a>
+          <a
+            href={`mailto:${profile.email}`}
+            className="group inline-flex items-center gap-2 rounded-full bg-neutral-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+          >
+            {profile.email}
+            <ArrowUpRight size={16} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+        </div>
 
         <div className="mx-auto mt-8 flex w-fit flex-col items-center gap-2">
           <div className="rounded-xl bg-white p-2 shadow-sm">

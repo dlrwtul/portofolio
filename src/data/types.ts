@@ -11,6 +11,7 @@ export type Profile = {
     github: string;
     linkedin: string;
     twitter: string;
+    whatsapp: string;
   };
 };
 

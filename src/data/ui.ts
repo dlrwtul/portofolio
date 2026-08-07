@@ -8,6 +8,7 @@ export type UiStrings = {
     ariaLinkedin: string;
     ariaTwitter: string;
     ariaEmail: string;
+    ariaWhatsapp: string;
     ariaTheme: string;
   };
   hero: {
@@ -23,7 +24,13 @@ export type UiStrings = {
     experience: { eyebrow: string; title: string; formation: string; current: string };
     skills: { eyebrow: string; title: string };
     githubStats: { eyebrow: string; title: string };
-    contact: { eyebrow: string; title: string; description: string; scanQr: string };
+    contact: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      scanQr: string;
+      whatsappCta: string;
+    };
   };
   notFoundPage: { eyebrow: string; title: string; description: string; cta: string };
   projectCard: { code: string; demo: string };
@@ -35,7 +42,7 @@ export type UiStrings = {
     help: string;
     rows: { cmd: string; desc: string }[];
     labels: { name: string; role: string; location: string };
-    contactLabels: { email: string; github: string; linkedin: string; twitter: string };
+    contactLabels: { email: string; github: string; linkedin: string; twitter: string; whatsapp: string };
     githubOpening: string;
     hireMe: string;
     hireMeSuffix: string;
@@ -59,6 +66,7 @@ export type UiStrings = {
     copyEmailDone: string;
     openGithub: string;
     openLinkedin: string;
+    openWhatsapp: string;
     downloadCv: string;
   };
   langToggle: { label: string };
@@ -75,6 +83,7 @@ export const ui: Record<"fr" | "en", UiStrings> = {
       ariaLinkedin: "LinkedIn",
       ariaTwitter: "X (Twitter)",
       ariaEmail: "Email",
+      ariaWhatsapp: "WhatsApp",
       ariaTheme: "Basculer le thème clair/sombre",
     },
     hero: {
@@ -106,6 +115,7 @@ export const ui: Record<"fr" | "en", UiStrings> = {
         description:
           "Ouvert aux opportunités, aux collaborations open-source et aux idées un peu folles.",
         scanQr: "Scanner pour ouvrir sur mobile",
+        whatsappCta: "Discuter sur WhatsApp",
       },
     },
     notFoundPage: {
@@ -134,7 +144,13 @@ export const ui: Record<"fr" | "en", UiStrings> = {
         { cmd: "clear", desc: "vider le terminal" },
       ],
       labels: { name: "Nom", role: "Rôle", location: "Localisation" },
-      contactLabels: { email: "email", github: "github", linkedin: "linkedin", twitter: "twitter" },
+      contactLabels: {
+        email: "email",
+        github: "github",
+        linkedin: "linkedin",
+        twitter: "twitter",
+        whatsapp: "whatsapp",
+      },
       githubOpening: "Ouverture de github.com/",
       hireMe: "Permission accordée. Envoie un email à",
       hireMeSuffix: "— réponse rapide garantie ⚡",
@@ -158,6 +174,7 @@ export const ui: Record<"fr" | "en", UiStrings> = {
       copyEmailDone: "Email copié ✓",
       openGithub: "Ouvrir GitHub",
       openLinkedin: "Ouvrir LinkedIn",
+      openWhatsapp: "Ouvrir WhatsApp",
       downloadCv: "Télécharger le CV",
     },
     langToggle: { label: "EN" },
@@ -172,6 +189,7 @@ export const ui: Record<"fr" | "en", UiStrings> = {
       ariaLinkedin: "LinkedIn",
       ariaTwitter: "X (Twitter)",
       ariaEmail: "Email",
+      ariaWhatsapp: "WhatsApp",
       ariaTheme: "Toggle light/dark theme",
     },
     hero: {
@@ -202,6 +220,7 @@ export const ui: Record<"fr" | "en", UiStrings> = {
         title: "Let's talk.",
         description: "Open to opportunities, open-source collaborations, and slightly wild ideas.",
         scanQr: "Scan to open on mobile",
+        whatsappCta: "Chat on WhatsApp",
       },
     },
     notFoundPage: {
@@ -230,7 +249,13 @@ export const ui: Record<"fr" | "en", UiStrings> = {
         { cmd: "clear", desc: "clear the terminal" },
       ],
       labels: { name: "Name", role: "Role", location: "Location" },
-      contactLabels: { email: "email", github: "github", linkedin: "linkedin", twitter: "twitter" },
+      contactLabels: {
+        email: "email",
+        github: "github",
+        linkedin: "linkedin",
+        twitter: "twitter",
+        whatsapp: "whatsapp",
+      },
       githubOpening: "Opening github.com/",
       hireMe: "Permission granted. Send an email to",
       hireMeSuffix: "— fast reply guaranteed ⚡",
@@ -254,6 +279,7 @@ export const ui: Record<"fr" | "en", UiStrings> = {
       copyEmailDone: "Email copied ✓",
       openGithub: "Open GitHub",
       openLinkedin: "Open LinkedIn",
+      openWhatsapp: "Open WhatsApp",
       downloadCv: "Download resume",
     },
     langToggle: { label: "FR" },

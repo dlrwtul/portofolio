@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Mail, Languages, Menu, X } from "lucide-react";
-import { GithubIcon, LinkedinIcon, XIcon } from "@/components/brand-icons";
+import { GithubIcon, LinkedinIcon, WhatsappIcon, XIcon } from "@/components/brand-icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { CommandPalette } from "@/components/command-palette";
 import { useLanguage } from "@/lib/language-context";
@@ -80,6 +80,15 @@ export function Nav() {
             <XIcon className="h-[16px] w-[16px]" />
           </a>
           <a
+            href={profile.socials.whatsapp}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={ui.nav.ariaWhatsapp}
+            className="hidden text-neutral-600 transition hover:text-neutral-950 sm:inline-block dark:text-neutral-300 dark:hover:text-white"
+          >
+            <WhatsappIcon className="h-[18px] w-[18px]" />
+          </a>
+          <a
             href={`mailto:${profile.email}`}
             aria-label={ui.nav.ariaEmail}
             className="hidden text-neutral-600 transition hover:text-neutral-950 sm:inline-block dark:text-neutral-300 dark:hover:text-white"
@@ -140,6 +149,15 @@ export function Nav() {
               className="text-neutral-600 transition hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
             >
               <XIcon className="h-[16px] w-[16px]" />
+            </a>
+            <a
+              href={profile.socials.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={ui.nav.ariaWhatsapp}
+              className="text-neutral-600 transition hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+            >
+              <WhatsappIcon className="h-[18px] w-[18px]" />
             </a>
             <a
               href={`mailto:${profile.email}`}
